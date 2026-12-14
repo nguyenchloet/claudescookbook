@@ -43,7 +43,7 @@ document.addEventListener("DOMContentLoaded", async () => {
 
         const image = button.querySelector("img");
 
-        lightboxImage.src = image.src;
+        lightboxImage.src = image.getAttribute("src");
         lightboxImage.alt = image.alt;
 
         lightbox.showModal();

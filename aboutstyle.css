@@ -56,7 +56,6 @@
 }
 
 .about-row .about-images {
-    display: block;
     min-width: 0;
 }
 
@@ -69,7 +68,7 @@
 
 #sketch2 {
     max-width: 100%;
-    margin-top: 60px;
+    margin-top: 20px;
 }
 .photo-gallery {
     width: 100%;
@@ -177,11 +176,11 @@
 }
 
 #awning-sketch {
-    margin-top: 60px;
+    margin-top: 20px;
 }
 
 #wedding-photo {
-    margin-top: 60px;
+    margin-top: 20px;
 }
 
 @media (max-width: 600px) {
