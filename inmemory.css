@@ -1,0 +1,97 @@
+
+.eulogies-page {
+    width: min(820px, 100%);
+    margin: 0 auto;
+    padding: clamp(40px, 7vw, 76px) clamp(20px, 5vw, 32px);
+}
+
+.eulogies-header {
+    text-align: center;
+    margin-bottom: clamp(48px, 7vw, 76px);
+}
+
+.eulogies-header .eyebrow,
+.eulogy-label {
+    color: var(--accent-color);
+    font-size: 0.8rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+}
+
+.eulogies-header h1 {
+    margin: 12px 0;
+    font-size: clamp(2rem, 5vw, 3rem);
+    font-weight: 400;
+}
+
+.eulogies-intro {
+    color: var(--muted-color);
+    font-size: 1rem;
+    line-height: 1.6;
+}
+
+.eulogy {
+    padding: clamp(28px, 5vw, 48px);
+    background: var(--content-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 3px;
+}
+
+.eulogy-heading {
+    text-align: center;
+    margin-bottom: 36px;
+}
+
+.eulogy-label {
+    margin-bottom: 12px;
+}
+
+.eulogy-heading h2 {
+    max-width: 600px;
+    margin: 0 auto;
+    font-size: clamp(1.5rem, 3vw, 2rem);
+    line-height: 1.35;
+    font-weight: 400;
+}
+
+.eulogy-content {
+    font-size: clamp(1rem, 0.96rem + 0.2vw, 1.08rem);
+    line-height: 1.85;
+}
+
+.eulogy-content p {
+    margin: 0 0 1.35em;
+}
+
+.eulogy-content p:last-child {
+    margin-bottom: 0;
+}
+
+.eulogies-divider {
+    width: 100px;
+    height: 1px;
+    margin: clamp(48px, 7vw, 76px) auto;
+    background: var(--border-color);
+}
+
+.eulogies-footer {
+    margin-top: 48px;
+    text-align: center;
+    color: var(--muted-color);
+    font-family: 'Mrs Saint Delafield', cursive;
+    font-size: 2rem;
+}
+
+@media (max-width: 600px) {
+    .eulogies-page {
+        padding: 36px 16px 48px;
+    }
+
+    .eulogy {
+        padding: 24px 20px;
+    }
+
+    .eulogy-content {
+        line-height: 1.75;
+    }
+}
