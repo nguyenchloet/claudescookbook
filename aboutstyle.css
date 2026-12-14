@@ -6,38 +6,44 @@
 .about-body {
     width: min(980px, 100%);
     margin: 0 auto;
-    padding: 52px 28px 72px;
+    padding: clamp(36px, 5vw, 52px) clamp(16px, 4vw, 28px) clamp(48px, 6vw, 72px);
 }
 
 .about-body h1 {
-    margin-bottom: 30px;
+    margin-bottom: clamp(24px, 3vw, 30px);
 }
 
 .about-main {
     display: flex;
     flex-direction: column;
-    gap: 30px;
+    gap: clamp(36px, 5vw, 52px);
 }
 
 .about-row {
     display: grid;
-    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
     align-items: center;
-    gap: clamp(30px, 5vw, 64px);
+    gap: clamp(24px, 4vw, 48px);
 }
 
 .about-text {
     min-width: 0;
+    font-size: clamp(1rem, 0.96rem + 0.22vw, 1.1rem);
+    line-height: 1.7;
 }
 
-.about-main p {
+.about-text p {
     margin: 0;
+}
+
+.about-text > p + p {
+    margin-top: 0.9em;
 }
 
 .about-divider {
     display: flex;
     justify-content: center;
-    margin: 20px 0;
+    margin: clamp(16px, 2.4vw, 24px) 0;
     color: var(--accent-color);
 }
 
@@ -57,22 +63,29 @@
 
 .about-row .about-images {
     min-width: 0;
+    width: min(100%, 390px);
+    margin: 0 auto;
 }
 
 .about-images img {
     display: block;
     width: 100%;
+    max-width: 100%;
     height: auto;
     border: 1px solid var(--border-color);
 }
 
 #sketch2 {
     max-width: 100%;
-    margin-top: 20px;
+    margin-top: 0;
 }
+
 .photo-gallery {
     width: 100%;
-    margin: 2rem 0 3rem;
+    margin: clamp(24px, 4vw, 36px) 0;
+    padding: clamp(20px, 3vw, 32px) 0;
+    border-block: 1px solid var(--border-color);
+    background: var(--content-bg);
 }
 
 .gallery-viewport {
@@ -82,6 +95,7 @@
 
 .gallery-track {
     display: flex;
+    align-items: center;
     width: max-content;
     animation: gallery-scroll 180s linear infinite;
 }
@@ -172,15 +186,7 @@
 .about-images {
     display: flex;
     flex-direction: column;
-    gap: 28px;
-}
-
-#awning-sketch {
-    margin-top: 20px;
-}
-
-#wedding-photo {
-    margin-top: 20px;
+    gap: clamp(20px, 3vw, 28px);
 }
 
 @media (max-width: 600px) {
@@ -196,18 +202,17 @@
     }
 }
 
-@media (max-width: 700px) {
+@media (max-width: 760px) {
     .about-body {
-        padding: 36px 18px 52px;
+        padding: clamp(32px, 7vw, 44px) clamp(16px, 5vw, 24px) clamp(44px, 8vw, 56px);
     }
 
     .about-row {
         grid-template-columns: 1fr;
-        gap: 28px;
+        gap: clamp(20px, 5vw, 28px);
     }
 
     .about-row .about-images {
         width: min(100%, 520px);
-        margin: 0 auto;
     }
 }
