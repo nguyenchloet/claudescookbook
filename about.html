@@ -11,6 +11,7 @@
         <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mrs+Saint+Delafield&display=swap">
         <link rel="stylesheet" href="aboutstyle.css">
         <link rel="icon" type="image/png" href="/favicon.png?v=2">
+        <script src="gallery.js" defer></script>
         <title>About | Claude's Cookbook</title>
     </head>
     <body>
@@ -41,15 +42,74 @@
             </header>
             <main class="about-body">
                 <h1>About</h1>
+                <section class="photo-gallery" aria-label="Photos of Claude and our family">
+                    <div class="gallery-viewport">
+                        <div class="gallery-track">
+                            <div class="gallery-set">
+                                <button class="gallery-photo" type="button">
+                                    <img src="img/gallery/ClaudeChristianeDominiqueStella.JPG"
+                                        alt="Claude with family and dog">
+                                </button>
+
+                                <button class="gallery-photo" type="button">
+                                    <img src="img/gallery/ClaudeEtBebeMoi.png"
+                                        alt="Claude holding me as a baby">
+                                </button>
+
+                                <button class="gallery-photo" type="button">
+                                    <img src="img/gallery/ClaudeInHisKitchen.jpeg"
+                                        alt="Claude in his kitchen">
+                                </button>
+
+                                <button class="gallery-photo" type="button">
+                                    <img src="img/gallery/Claude-VealAtHisTable.jpeg"
+                                        alt="Claude at his table">
+                                </button>
+
+                                <button class="gallery-photo" type="button">
+                                    <img src="img/gallery/Claude-Sidestreet.jpeg"
+                                        alt="Claude travelling">
+                                </button>
+
+                                <button class="gallery-photo" type="button">
+                                    <img src="img/gallery/CCTravels.jpeg"
+                                        alt="Claude and Christiane on a boat">
+                                </button>
+
+                                <button class="gallery-photo" type="button">
+                                    <img src="img/gallery/CCetbebe.PNG"
+                                        alt="Claude and Christiane with their grandchild">
+                                </button>
+
+                                <button class="gallery-photo" type="button">
+                                    <img src="img/gallery/Claude-SecondtoLast.jpeg"
+                                        alt="Vacherin dessert at Raisin D'Or with Claude and Christiane">
+                                </button>
+
+                                <button class="gallery-photo" type="button">
+                                    <img src="img/gallery/Claude-Last.jpeg"
+                                        alt="Last dinner out together">
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                <dialog class="gallery-lightbox">
+                    <button class="lightbox-close" type="button" aria-label="Close">&times;</button>
+                    <img src="" alt="">
+                </dialog>
                 <div class="about-main">
                     <section class="about-row">
                         <div class="about-text">
-                            <p>My grandfather, Claude, was raised on a farm in Alsace, eastern France, during World War II. One of his chores was force-feeding geese for fois gras, a job he hated and still describes as awful. He began working in kitchens at a young age to guarantee a hot meal, before moving to Paris to learn the trade.</p><br>
-                            <p>Later, he immigrated to New York City with my grandmother and mother, where he opened a restaurant in Yonkers called Nicola's with an Italian partner. What kind of food did they serve? A newspaper once asked him that question, and his answer was simple: "French and Italian". He ran the restaurant for decades before retiring back in France. His favorite dish is chicken à ma façon, or "chicken my way". I would have to agree.</p>
+                            <p>My grandfather, Claude, was raised on a farm in Alsace, eastern France, in the late 1930s during World War II. One of his chores was force-feeding geese for foie gras, a job he hated and never forgot. He began working in kitchens at a young age to guarantee a hot meal. Later he spent time in Paris to learn the trade. He worked incredibly hard throughout his life, eventually emigrating to America with my grandmother and less than two hundred dollars.</p>
+                            <p>They settled in New York, where Claude built a successful career as a chef and ran Nicola's, a restaurant in the Upper East Side, for 20 years. He and my grandmother returned to Alsace, close to their hometowns.</p>
+                            <p>Claude's favorite dish was chicken à ma façon, or "chicken my way". I would have to agree.</p>
                         </div>
                         <div class="about-images">
                             <div id="sketch1"><img src="img/NicolasSketch.jpg" alt="Sketch of Nicolas Restaurant"></div>
+                            <img id="awning-sketch" src="img/NicolasAwningSketch.jpeg" alt="Sketch of Nicolas Restaurant">
                         </div>
+
                     </section>
                     <section class="about-row">
                         <div class="about-text">
@@ -58,23 +118,36 @@
                                     <path d="M3 20h42m70 0h42M80 31c-7 0-11-7-17-15-5-7-12-9-17-5-5 4-2 11 4 13 8 3 16-4 23-11 7-7 14-9 20-5 6 4 6 11 1 15-6 5-13 2-19-4l-8-8c-5-5-10-7-15-6" />
                                 </svg>
                             </div>
-                            <p>My family always tries to get recipes from Claude but it has never been easy. His directions usually are frustratingly imprecise and based on a lifetime of experience. If I ask how much to add, it's 'a soup spoon or two'. If I ask for a specific measurement, he tells me to add 'a good amount'. How do I know if something is ready? 'When it's done' he says. How much salt and pepper should I add? 'To taste!' he says.</p><br>
-                            <p>These are his recipes taken verbatim with pencil and paper and lightly edited for clarity.</p><br>
+
+                            <p>My family always tried to get recipes from Claude but it was never easy. His directions were frustratingly imprecise and based on a lifetime of experience. If I asked how much to add, he'd tell me 'a soup spoon or two'. If I asked for a specific measurement, he told me to add 'a good amount'. How do I know if something is ready? 'When it's done' he said. How much salt and pepper should I add? 'To taste!' he would say.</p>
+
+                            <p>These are his recipes taken verbatim with pencil and paper and lightly edited for clarity.</p>
+
                             <div class="about-divider" aria-hidden="true">
                                 <svg viewBox="0 0 160 40" focusable="false">
                                     <path d="M3 20h42m70 0h42M80 31c-7 0-11-7-17-15-5-7-12-9-17-5-5 4-2 11 4 13 8 3 16-4 23-11 7-7 14-9 20-5 6 4 6 11 1 15-6 5-13 2-19-4l-8-8c-5-5-10-7-15-6" />
                                 </svg>
                             </div>
-                            <p>I created this site to make family recipes easy to access, without ads, clutter, or distractions. I also wanted the flexibility to adjust servings, scale ingredients, manage favorites, and customize recipes so cooking is easier and more practical.</p><br>
+
+                            <p>Claude and my grandmother taught us some of the important things in life: good food, good wine, and good company. He made the best meals I've ever had, and anyone could sit at his table and feel like part of the family.</p>
+
+                            <p>I created this site to make family recipes easy to access, without ads, clutter, or distractions. I also wanted the flexibility to adjust servings, scale ingredients, manage favorites, and customize recipes so cooking is easier and more practical.</p>
+
                             <p><em>Anything marked "Notes" are comments I added to help clarify the instructions.</em></p>
                         </div>
+
                         <div class="about-images">
-                            <div id="sketch2"><img src="img/BW_Nicolas.jpg" alt="Sketch of Nicolas Restaurant"></div>
+                            <div id="sketch2">
+                                <img src="img/BW_Nicolas.jpg" alt="Sketch of Nicolas Restaurant">
+                            </div>
+
+                            <div id="wedding-photo">
+                                <img src="img/WeddingPhoto.jpeg" alt="Wedding photo of Claude and Christiane">
+                            </div>
                         </div>
                     </section>
                 </div>
             </main>
-            <!-- <div id="awning"><img src="/img/nicolasawning.jpg" alt="photograph of the blue awnings of Nicola's restaurant in NYC" height="200px"></div> -->
         </div>
           <footer>
             <p>&copy; 2026 Claude's Cookbook. All rights reserved.</p>

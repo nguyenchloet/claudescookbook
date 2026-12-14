@@ -69,6 +69,132 @@
 
 #sketch2 {
     max-width: 100%;
+    margin-top: 60px;
+}
+.photo-gallery {
+    width: 100%;
+    margin: 2rem 0 3rem;
+}
+
+.gallery-viewport {
+    width: 100%;
+    overflow: hidden;
+}
+
+.gallery-track {
+    display: flex;
+    width: max-content;
+    animation: gallery-scroll 180s linear infinite;
+}
+
+.gallery-viewport:hover .gallery-track,
+.gallery-viewport:focus-within .gallery-track {
+    animation-play-state: paused;
+}
+
+.gallery-set {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: 16px;
+    padding-right: 16px;
+}
+
+.gallery-photo {
+    display: flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    border: none;
+    background: transparent;
+    cursor: zoom-in;
+}
+
+.gallery-photo img {
+    display: block;
+    width: auto;
+    height: 220px;
+    max-width: 360px;
+    object-fit: contain;
+    border-radius: 4px;
+}
+
+.gallery-photo:hover img {
+    opacity: 0.85;
+}
+
+@keyframes gallery-scroll {
+    from {
+        transform: translateX(0);
+    }
+
+    to {
+        transform: translateX(-50%);
+    }
+}
+
+/* Enlarged photo */
+
+.gallery-lightbox {
+    position: fixed;
+    max-width: 90vw;
+    max-height: 90vh;
+    padding: 40px 12px 12px;
+    border: 1px solid var(--border-color);
+    background: var(--surface-bg);
+    border-radius: 6px;
+}
+
+.gallery-lightbox::backdrop {
+    background: rgba(0, 0, 0, 0.85);
+}
+
+.gallery-lightbox img {
+    display: block;
+    max-width: 85vw;
+    max-height: 80vh;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+}
+
+.lightbox-close {
+    position: absolute;
+    top: 5px;
+    right: 12px;
+    border: none;
+    background: transparent;
+    color: var(--text-color);
+    font-size: 30px;
+    cursor: pointer;
+}
+
+.about-images {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+}
+
+#awning-sketch {
+    margin-top: 60px;
+}
+
+#wedding-photo {
+    margin-top: 60px;
+}
+
+@media (max-width: 600px) {
+    .gallery-photo img {
+        height: 160px;
+        max-width: 260px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .gallery-track {
+        animation: none;
+    }
 }
 
 @media (max-width: 700px) {
