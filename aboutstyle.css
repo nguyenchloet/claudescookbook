@@ -100,10 +100,10 @@
     animation: gallery-scroll 180s linear infinite;
 }
 
-.gallery-viewport:hover .gallery-track,
+/* .gallery-viewport:hover .gallery-track,
 .gallery-viewport:focus-within .gallery-track {
     animation-play-state: paused;
-}
+} */
 
 .gallery-set {
     display: flex;
