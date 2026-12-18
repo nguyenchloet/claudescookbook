@@ -4,6 +4,7 @@ const ogYields = document.getElementsByClassName('og-yield');
 var currentYields = document.getElementsByClassName('yield-output');
 const ogIncrement = document.getElementsByClassName('og-increment');
 var currentIncrements = document.getElementsByClassName('increment-output');
+var ingredientDisplayMode = 'fraction'; // default display mode for ingredient amounts
 
 
 // get ingredient value (hidden) 
@@ -54,6 +55,53 @@ document.querySelectorAll('.recipe-item .values-div').forEach(function(form) {
 
     controls.append(label, select);
     form.appendChild(controls);
+
+    const displayControls = document.createElement('div');
+    displayControls.className = 'fraction-display-controls';
+
+    const displayLabel = document.createElement('label');
+    displayLabel.textContent = 'Amounts:';
+
+    const displaySelect = document.createElement('select');
+    displaySelect.className = 'fraction-display-select';
+    displaySelect.setAttribute('aria-label', 'Ingredient amount format');
+
+    [
+        ['fraction', 'Fractions'],
+        ['decimal', 'Decimals']
+    ].forEach(function(optionData) {
+        const option = document.createElement('option');
+        option.value = optionData[0];
+        option.textContent = optionData[1];
+        displaySelect.appendChild(option);
+    });
+
+    displayControls.append(displayLabel, displaySelect);
+    form.appendChild(displayControls);
+    $(form).closest('.recipe-item').data('displayMode', 'fraction');
+
+    displaySelect.addEventListener('change', function() {
+        const recipe = $(form).closest('.recipe-item');
+        recipe.data('displayMode', displaySelect.value);
+
+        const currentYield = Number(recipe.find('.yield-output').text());
+        const originalYield = Number(recipe.find('.og-yield').text());
+
+        if (!Number.isFinite(originalYield) || originalYield <= 0) return;
+
+        recipe.find('.ingredient-amount').each(function() {
+            var amountElement = $(this);
+            var outputElement = amountElement.next('.output-amount');
+
+            if (!outputElement.length) return;
+            
+            updateScaledIngredientAmount(
+                amountElement,
+                outputElement,
+                currentYield / originalYield
+            );
+        });
+    });
 });
 
 // get ingredient values on page load
@@ -63,9 +111,20 @@ window.onload = function() {
     currentYields[i].innerHTML = ogYields[i].innerHTML;
   }
 
-  for (var i = 0; i < outputAmountList.length; i++) {
-    outputAmountList[i].innerHTML = ingredientAmountList[i].innerHTML;
-  }
+  document.querySelectorAll('.recipe-item').forEach(function(recipe) {
+        recipe.querySelectorAll('.ingredient-amount').forEach(function(amount) {
+            var amountElement = $(amount);
+            var outputElement = amountElement.next('.output-amount');
+
+            if (!outputElement.length) return;
+
+            updateScaledIngredientAmount(
+                amountElement,
+                outputElement,
+                1
+            );
+        });
+    });
 
   for (var i = 0; i < currentIncrements.length; i++) {
     currentIncrements[i].innerHTML = ogIncrement[i].innerHTML;
@@ -230,6 +289,7 @@ function updateScaledIngredientAmount(amountElement, outputElement, scale) {
   }
 
   var scaledAmount = amount * scale;
+  var displayMode = $(amountElement).closest('.recipe-item').data('displayMode') || 'fraction';
 
   // Convert weight measurements using the original quantity.
 var selectedUnit = $(outputElement[0])
@@ -250,7 +310,7 @@ if (weightMatch && WEIGHT_IN_GRAMS[selectedUnit]) {
     );
 
     outputElement.text(
-        Number(convertedAmount.toFixed(3)).toString()
+        formatIngredientAmount(convertedAmount, displayMode)
     );
 
     if (unitTextNode) {
@@ -264,15 +324,15 @@ if (weightMatch && WEIGHT_IN_GRAMS[selectedUnit]) {
 }
 
   if (approximateUnitMatch) {
-    if (Math.abs(scale - 1) < 0.015) {
+    if (Math.abs(scale - 1) < 0.025) {
       outputElement.text(originalAmount);
       return;
     }
 
     var upperAmount = amount * 2 * scale;
     outputElement.text(
-      formatIngredientAmount(scaledAmount) + "–" +
-      formatIngredientAmount(upperAmount)
+      formatIngredientAmount(scaledAmount, displayMode) + "–" +
+      formatIngredientAmount(upperAmount, displayMode)
     );
     updateIngredientUnit(
       unitTextNode,
@@ -284,7 +344,7 @@ if (weightMatch && WEIGHT_IN_GRAMS[selectedUnit]) {
 
   var displayAmount = supportedIndefiniteAmount && Math.abs(scaledAmount - 1) < 0.015
     ? originalAmount
-    : formatIngredientAmount(scaledAmount);
+    : formatIngredientAmount(scaledAmount, displayMode);
   outputElement.text(displayAmount);
 
   if (!unitMatch) return;
@@ -321,20 +381,31 @@ function updateIngredientUnit(unitTextNode, unitMatch, shouldBePlural) {
 
 
 // Format ingredient amount for display, using Unicode fractions where appropriate
-function formatIngredientAmount(value) {
+function formatIngredientAmount(value, mode = 'fraction') {
   if (!Number.isFinite(value)) return value;
+
+  if (mode === 'decimal') {
+    return Number(value.toFixed(3)).toString();
+  }
 
   var fractions = [
     { value: 0, text: '' },
+    { value: 1 / 16, text: '¹⁄₁₆' },
     { value: 1 / 8, text: '⅛' },
+    { value: 3 / 16, text: '³⁄₁₆' },
     { value: 1 / 4, text: '¼' },
+    { value: 5 / 16, text: '⁵⁄₁₆' },
     { value: 1 / 3, text: '⅓' },
     { value: 3 / 8, text: '⅜' },
+    { value: 7 / 16, text: '⁷⁄₁₆' },
     { value: 1 / 2, text: '½' },
+    { value: 9 / 16, text: '⁹⁄₁₆' },
     { value: 5 / 8, text: '⅝' },
     { value: 2 / 3, text: '⅔' },
     { value: 3 / 4, text: '¾' },
+    { value: 13 / 16, text: '¹³⁄₁₆' },
     { value: 7 / 8, text: '⅞' },
+    { value: 15 / 16, text: '¹⁵⁄₁₆' },
     { value: 1, text: '' }
   ];
 
@@ -345,9 +416,18 @@ function formatIngredientAmount(value) {
       Math.abs(best.value - decimal) ? fraction : best;
   });
 
-  if (Math.abs(closest.value - decimal) < 0.015) {
-    return (whole || closest.text === '' ? whole : '') +
-      (whole && closest.text ? ' ' : '') + closest.text || '0';
+  if (Math.abs(closest.value - decimal) < 0.02) {
+    if (closest.value === 1) {
+      whole += 1;
+      closest = fractions[0]; // Reset closest to 0 
+    }
+
+    if (whole === 0 && closest.text === '') {
+      return '0';
+    }
+
+    return (whole || '') +
+      (whole && closest.text ? ' ' : '') + closest.text;
   }
 
   return Number(value.toFixed(3)).toString();
