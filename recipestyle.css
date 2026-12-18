@@ -601,8 +601,10 @@ header {
 
 .values-div {
     display: flex;
+    flex-wrap: wrap;
+    align-items: center;
     justify-content: center;
-    gap: clamp(20px, 6vw, 70px);
+    gap: 14px 24px;
     margin: 22px 0 28px;
     padding: 15px 0;
     border-top: 1px solid var(--border-color);
@@ -616,6 +618,7 @@ header {
     gap: 9px;
     color: var(--muted-color);
     font-size: 0.84rem;
+    white-space: nowrap;
 }
 
 .yield-div strong,
@@ -676,11 +679,6 @@ header {
 .reset-yield:hover {
     color: var(--accent-hover);
     text-decoration: underline;
-}
-
-.values-div {
-    flex-wrap: wrap;
-    align-items: center;
 }
 
 .weight-unit-controls {
