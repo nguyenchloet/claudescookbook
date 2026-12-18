@@ -32,6 +32,21 @@ document.addEventListener("DOMContentLoaded", async () => {
 
     track.appendChild(secondSet);
 
+        // Reset the gallery to the beginning when it reaches the end.
+    track.parentElement.addEventListener("scroll", () => {
+        const viewport = track.parentElement;
+
+        if (
+            viewport.scrollLeft + viewport.clientWidth >=
+            viewport.scrollWidth - 2
+        ) {
+            viewport.scrollTo({
+                left: 0,
+                behavior: "smooth"
+            });
+        }
+    });
+
     // Lightbox functionality.
     const lightboxImage = lightbox.querySelector("img");
     const closeButton = lightbox.querySelector(".lightbox-close");
