@@ -15,7 +15,7 @@
     <script src="header-controls.js" defer></script>
 
     <link rel="stylesheet" href="recipestyle.css">
-    <link rel="stylesheet" href="eulogies.css">
+    <link rel="stylesheet" href="inmemory.css">
 
     <title>Eulogies | Claude's Cookbook</title>
 </head>
@@ -23,8 +23,10 @@
 <body>
     <main class="eulogies-page">
         <header class="eulogies-header">
-            <p class="eyebrow">In Loving Memory</p>
-            <h1>Remembering Claude</h1>
+            <div class="eulogies-hero">
+                <h1>Remembering Claude</h1>
+                <p>In Loving Memory</p>
+            </div>
             <img src="img/Gallery/coffin2.jpeg" alt="Claude's Coffin" class="eulogies-image" height="200">
             <img src="img/Gallery/CC_JN.jpeg" alt="Christiane and Julien at laude's Coffin" class="eulogies-image" height="200">
             <img src="img/Gallery/coffin3.jpeg" alt="Claude's Coffin" class="eulogies-image" height="200">
@@ -53,17 +55,18 @@
             <p>
                 La famille remercie toutes les personnes qui s’associent à son deuil.
             </p>
-            <p>Songs:
-                What a Wonderful World - Louis Armstrong
-                Tears in Heaven - Eric Clapton (he would have hated this one)
-                My Way - Frank Sinatra
-            </p>
+            <p><strong>Songs:</strong></p>
+            <ul class="songs">
+                <li>What a Wonderful World - Louis Armstrong</li>
+                <li>Tears in Heaven - Eric Clapton (he would have hated this one)</li>
+                <li>My Way - Frank Sinatra</li>
+            </ul>
         </header>
 
         <article class="eulogy">
             <header class="eulogy-heading">
                 <h2>In Memory of Our Grandfather, Claude Lorang</h2>
-                <img src="img/flowers.jpeg" alt="Flowers" class="eulogy-image" height="250">
+                <img src="img/flowers.jpeg" alt="Flowers" class="eulogy-image">
             </header>
 
             <div class="eulogy-content">
@@ -114,6 +117,7 @@
         </article>
 
         <footer class="eulogies-footer">
+            <p>Toujours avec nous</p>
         </footer>
     </main>
 </body>

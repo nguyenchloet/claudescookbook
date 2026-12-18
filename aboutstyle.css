@@ -90,7 +90,11 @@
 
 .gallery-viewport {
     width: 100%;
-    overflow: hidden;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scrollbar-width: thin;
+    scrollbar-color: var(--accent-color) var(--border-color);
+    scroll-behavior: smooth;
 }
 
 .gallery-track {
@@ -135,6 +139,14 @@
 
 .gallery-photo:hover img {
     opacity: 0.85;
+}
+
+#Colmar {
+    width: 220px;
+}
+
+#wedding-photo {
+    max-width: 320px;
 }
 
 @keyframes gallery-scroll {

@@ -21,6 +21,10 @@
             localStorage.setItem(storageKey, String(size));
         }
 
+        if (!decreaseButton || !increaseButton) {
+            return;
+        }
+        
         decreaseButton.addEventListener("click", () => {
             const currentSize = parseFloat(
                 getComputedStyle(document.documentElement).fontSize
