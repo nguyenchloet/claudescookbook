@@ -506,6 +506,13 @@ header {
     text-align: center;
 }
 
+.recipe-images {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+}
+
 .recipe-image-upload {
     display: inline-flex;
     align-items: center;
