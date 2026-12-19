@@ -29,6 +29,13 @@ document.addEventListener("DOMContentLoaded", async () => {
     secondSet.querySelectorAll("button").forEach(button => {
         button.tabIndex = -1;
     });
+    secondSet.querySelectorAll("video").forEach(video => {
+        video.autoplay = false;
+        video.removeAttribute("autoplay");
+        video.controls = false;
+        video.tabIndex = -1;
+        video.pause();
+    });
 
     track.appendChild(secondSet);
 
@@ -49,17 +56,30 @@ document.addEventListener("DOMContentLoaded", async () => {
 
     // Lightbox functionality.
     const lightboxImage = lightbox.querySelector("img");
+    const lightboxVideo = lightbox.querySelector("video");
     const closeButton = lightbox.querySelector(".lightbox-close");
+    lightboxVideo.hidden = true;
 
     track.addEventListener("click", event => {
-        const button = event.target.closest(".gallery-photo");
+        const button = event.target.closest("button.gallery-photo");
 
         if (!button) return;
 
         const image = button.querySelector("img");
+        const video = button.querySelector("video");
 
-        lightboxImage.src = image.getAttribute("src");
-        lightboxImage.alt = image.alt;
+        if (video) {
+            lightboxImage.hidden = true;
+            lightboxVideo.hidden = false;
+            lightboxVideo.src = video.querySelector("source").src;
+            lightboxVideo.load();
+        } else {
+            lightboxVideo.hidden = true;
+            lightboxVideo.pause();
+            lightboxImage.hidden = false;
+            lightboxImage.src = image.getAttribute("src");
+            lightboxImage.alt = image.alt;
+        }
 
         lightbox.showModal();
     });
@@ -76,5 +96,8 @@ document.addEventListener("DOMContentLoaded", async () => {
 
     lightbox.addEventListener("close", () => {
         lightboxImage.src = "";
+        lightboxVideo.pause();
+        lightboxVideo.removeAttribute("src");
+        lightboxVideo.load();
     });
 });
