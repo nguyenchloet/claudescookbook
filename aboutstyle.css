@@ -218,6 +218,56 @@
     gap: clamp(20px, 3vw, 28px);
 }
 
+.food-gallery-section {
+    margin: 10px 0;
+    overflow: hidden;
+}
+
+.food-gallery-section h2 {
+    margin-bottom: 18px;
+    text-align: center;
+    font-weight: 400;
+}
+
+.food-gallery {
+    display: flex;
+    width: max-content;
+    overflow-x: auto;
+    gap: 0;
+    padding: 10px 0 10px;
+    scroll-behavior: smooth;
+    animation: food-gallery-scroll 65s linear infinite;
+}
+
+.food-gallery img {
+    display: block;
+    flex: 0 0 250px;
+    width: auto;
+    height: 250px;
+    max-width: none;
+    object-fit: contain;
+    border-radius: 5px;
+}
+
+.food-gallery-section:hover .food-gallery {
+    animation-play-state: paused;
+}
+
+@keyframes food-gallery-scroll {
+    from {
+        transform: translateX(0);
+    }
+    to {
+        transform: translateX(-50%);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .food-gallery {
+        animation: none;
+    }
+}
+
 @media (max-width: 600px) {
     .gallery-photo img {
         height: 160px;
