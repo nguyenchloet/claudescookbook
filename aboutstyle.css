@@ -154,13 +154,16 @@
 }
 
 .about-document-link {
-    margin-top: -5px;
+    margin-top: -15px;
     font-size: 0.95rem;
+    width: 200px;
+    text-align: center;
 }
 
 .about-document-link a {
-    text-decoration: underline;
+    text-decoration: none;
     text-underline-offset: 3px;
+    text-wrap: wrap;
 }
 
 #magazine-cover {
