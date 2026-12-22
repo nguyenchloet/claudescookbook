@@ -8,6 +8,11 @@
         <script>document.documentElement.dataset.theme = localStorage.getItem("theme") || "light";</script>
         <script src="font-size.js"></script>
         <script src="header-controls.js" defer></script>
+        <script
+            src="https://challenges.cloudflare.com/turnstile/v0/api.js"
+            async
+            defer
+        ></script>
         <link rel="stylesheet" href="recipestyle.css">
         <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mrs+Saint+Delafield&display=swap">
         <link rel="icon" type="image/png" href="/favicon.png?v=2">
@@ -66,6 +71,14 @@
                     </button>
 
                     <form id="new-recipe-form" hidden>
+                        <label for="new-recipe-contributor">Your Name</label>
+                        <input
+                            type="text"
+                            id="new-recipe-contributor"
+                            maxlength="60"
+                            required
+                        >
+
                         <label for="new-recipe-name">Recipe Name</label>
                         <input type="text" id="new-recipe-name" required>
 
@@ -87,12 +100,16 @@
                         <input
                             type="file"
                             id="new-recipe-image"
-                            accept="image/*"
+                            accept="image/jpeg,img/jpg,img/png,image/webp"
                         >
+                        <div
+                            class="cf-turnstile"
+                            data-sitekey="0x4AAAAAAG7jQ5A2dO7HYkxh"
+                        ></div>
 
                         <p id="recipe-form-error" role="alert"></p>
 
-                        <button type="submit">Save Recipe</button>
+                        <button type="submit">Submit Recipe</button>
                     </form>
                 </section>
                 <div id="recipe-container">
