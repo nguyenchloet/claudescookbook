@@ -112,6 +112,24 @@
                         <button type="submit">Submit Recipe</button>
                     </form>
                 </section>
+                <div id="submission-modal" class="submission-modal" hidden>
+                    <div
+                        class="submission-modal-content"
+                        role="dialog"
+                        aria-modal="true"
+                        aria-labelledby="submission-modal-title"
+                    >
+                        <h2 id="submission-modal-title">Recipe Submitted</h2>
+
+                        <p>
+                            Your recipe was submitted successfully and is awaiting review.
+                        </p>
+
+                        <button type="button" id="close-submission-modal">
+                            Close
+                        </button>
+                    </div>
+                </div>
                 <div id="recipe-container">
                     <script src="https://ajax.googleapis.com/ajax/libs/jquery/2.1.1/jquery.min.js"></script>
                    
