@@ -1,18 +1,13 @@
-// insert Claude's recipe into Claude's Cookbook
-const USER_RECIPES_KEY = "claudesCookbookUserRecipes";
+// Submit visitor recipes for admin review
+
+// Submit visitor recipes for admin review
+const API_BASE =
+    "https://claudes-recipe-importer.nguyenchloet.workers.dev";
 
 const recipeForm = document.getElementById("new-recipe-form");
 const showRecipeFormButton = document.getElementById("show-recipe-form");
 const recipeFormError = document.getElementById("recipe-form-error");
 const recipeContainer = document.getElementById("recipe-container");
-
-function getUserRecipes() {
-    return JSON.parse(localStorage.getItem(USER_RECIPES_KEY) || "[]");
-}
-
-function saveUserRecipes(recipes) {
-    localStorage.setItem(USER_RECIPES_KEY, JSON.stringify(recipes));
-}
 
 function createTextElement(tag, text) {
     const element = document.createElement(tag);
@@ -20,86 +15,13 @@ function createTextElement(tag, text) {
     return element;
 }
 
-function displayUserRecipe(recipe) {
-    const article = document.createElement("article");
-    article.className = "user-recipe-card";
-    article.id = `user-recipe-${recipe.id}`;
-
-    article.appendChild(createTextElement("h2", recipe.name));
-    article.appendChild(createTextElement("p", `Yield: ${recipe.yield}`));
-
-    if (recipe.image) {
-        const image = document.createElement("img");
-        image.src = recipe.image;
-        image.alt = recipe.name;
-        article.appendChild(image);
-    } else {
-        const placeholder = document.createElement("div");
-        placeholder.className = "user-recipe-image-placeholder";
-        placeholder.setAttribute("aria-label", "No recipe image provided");
-        article.appendChild(placeholder);
-    }
-
-    article.appendChild(createTextElement("h3", "Ingredients"));
-
-    const ingredientsList = document.createElement("ul");
-
-    recipe.ingredients.forEach(ingredient => {
-        ingredientsList.appendChild(createTextElement("li", ingredient));
-    });
-
-    article.appendChild(ingredientsList);
-
-    article.appendChild(createTextElement("h3", "Directions"));
-
-    const directionsList = document.createElement("ol");
-
-    recipe.directions.forEach(direction => {
-        directionsList.appendChild(createTextElement("li", direction));
-    });
-
-    article.appendChild(directionsList);
-    article.appendChild(createTextElement("p", `Source: ${recipe.source}`));
-
-    recipeContainer.appendChild(article);
-
-    if (window.location.hash === `#${article.id}`) {
-        article.scrollIntoView();
-    }
-}
-
-function displaySavedUserRecipes() {
-    const recipes = getUserRecipes();
-
-    recipes.forEach(recipe => {
-        displayUserRecipe(recipe);
-    });
-}
-
 showRecipeFormButton.addEventListener("click", () => {
     recipeForm.hidden = !recipeForm.hidden;
+
     showRecipeFormButton.textContent = recipeForm.hidden
         ? "Add a Recipe"
         : "Cancel";
 });
-
-function readImageFile(file) {
-    return new Promise((resolve, reject) => {
-        const reader = new FileReader();
-
-        reader.addEventListener("load", () => {
-            if (typeof reader.result === "string") {
-                resolve(reader.result);
-            } else {
-                reject(new Error("Could not read the selected image."));
-            }
-        });
-        reader.addEventListener("error", () => {
-            reject(reader.error || new Error("Could not read the selected image."));
-        });
-        reader.readAsDataURL(file);
-    });
-}
 
 recipeForm.addEventListener("submit", async event => {
     event.preventDefault();
@@ -107,60 +29,110 @@ recipeForm.addEventListener("submit", async event => {
     recipeFormError.textContent = "";
 
     if (!recipeForm.checkValidity()) {
-        recipeFormError.textContent = "Please complete all required fields.";
+        recipeFormError.textContent =
+            "Please complete all required fields.";
+
         recipeForm.reportValidity();
         return;
     }
 
-    const imageFile = document.getElementById("new-recipe-image").files[0];
-    let image = "";
+    const ingredients = document
+        .getElementById("new-recipe-ingredients")
+        .value.trim();
 
-    if (imageFile) {
-        try {
-            image = await readImageFile(imageFile);
-        } catch (error) {
-            recipeFormError.textContent = error.message;
-            return;
-        }
-    }
+    const directions = document
+        .getElementById("new-recipe-directions")
+        .value.trim();
 
-    const recipe = {
-        id: crypto.randomUUID(),
-        name: document.getElementById("new-recipe-name").value.trim(),
-        yield: document.getElementById("new-recipe-yield").value.trim(),
-        ingredients: document.getElementById("new-recipe-ingredients").value
-            .split("\n")
-            .map(item => item.trim())
-            .filter(item => item),
-        directions: document.getElementById("new-recipe-directions").value
-            .split("\n")
-            .map(item => item.trim())
-            .filter(item => item),
-        source: document.getElementById("new-recipe-source").value.trim(),
-        image
-    };
-
-    if (
-        recipe.ingredients.length === 0 ||
-        recipe.directions.length === 0
-    ) {
+    if (!ingredients || !directions) {
         recipeFormError.textContent =
             "Please enter at least one ingredient and one direction.";
         return;
     }
 
-    const recipes = getUserRecipes();
-    recipes.push(recipe);
-    saveUserRecipes(recipes);
+    const turnstileToken = window.turnstile?.getResponse();
 
-    displayUserRecipe(recipe);
+    if (!turnstileToken) {
+        recipeFormError.textContent =
+            "Please complete the security verification.";
+        return;
+    }
 
-    recipeForm.reset();
-    recipeForm.hidden = true;
-    showRecipeFormButton.textContent = "Add a Recipe";
+    const formData = new FormData();
+
+    formData.append(
+        "contributorName",
+        document.getElementById("new-recipe-contributor").value.trim()
+    );
+
+    formData.append(
+        "name",
+        document.getElementById("new-recipe-name").value.trim()
+    );
+
+    formData.append(
+        "yield",
+        document.getElementById("new-recipe-yield").value.trim()
+    );
+
+    formData.append("ingredients", ingredients);
+    formData.append("directions", directions);
+
+    formData.append(
+        "source",
+        document.getElementById("new-recipe-source").value.trim()
+    );
+
+    formData.append("turnstileToken", turnstileToken);
+
+    const imageFile =
+        document.getElementById("new-recipe-image").files[0];
+
+    if (imageFile) {
+        formData.append("image", imageFile);
+    }
+
+    const submitButton = recipeForm.querySelector(
+        'button[type="submit"]'
+    );
+
+    submitButton.disabled = true;
+    submitButton.textContent = "Submitting...";
+
+    try {
+        const response = await fetch(`${API_BASE}/submissions`, {
+            method: "POST",
+            body: formData
+        });
+
+        const result = await response.json();
+
+        if (!response.ok) {
+            throw new Error(
+                result.error || "Could not submit your recipe."
+            );
+        }
+
+        recipeForm.reset();
+        recipeForm.hidden = true;
+
+        showRecipeFormButton.textContent = "Add a Recipe";
+
+        recipeFormError.textContent =
+            "Your recipe was submitted successfully and is awaiting review.";
+
+        window.turnstile.reset();
+
+    } catch (error) {
+        recipeFormError.textContent = error.message;
+
+        window.turnstile.reset();
+
+    } finally {
+        submitButton.disabled = false;
+        submitButton.textContent = "Submit Recipe";
+    }
 });
-
-displaySavedUserRecipes();
 
 const RECIPE_IMAGES_KEY = "claudesCookbookRecipeImages";
 

@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Private recipe submission administration for Claude's Cookbook.">
+  <title>Recipe Admin | Claude's Cookbook</title>
+  <script>document.documentElement.dataset.theme = localStorage.getItem("theme") || "light";</script>
+  <script src="font-size.js"></script>
+  <link rel="stylesheet" href="recipestyle.css">
+  <link rel="stylesheet" href="admin.css">
+  <link rel="icon" type="image/png" href="/favicon.png?v=2">
+  <script src="admin.js" defer></script>
+</head>
+<body>
+  <div class="outline">
+    <header>
+      <nav class="nav-menu" aria-label="Main navigation">
+        <div class="nav-top">
+          <a class="nav-header" href="index.html"><strong>Claude's Cookbook</strong></a>
+          <span class="admin-nav-label">Administration</span>
+        </div>
+        <ul class="nav-ul-right">
+          <li><a href="index.html">Recipes</a></li>
+          <li><a href="about.html">About</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main class="admin-main">
+      <section id="login-panel" class="admin-panel login-panel">
+        <p class="admin-eyebrow">PRIVATE ADMINISTRATION</p>
+        <h1>Recipe submissions</h1>
+        <p class="admin-intro">Sign in to review and manage community recipe submissions.</p>
+        <form id="login-form">
+          <label for="admin-password">Admin password</label>
+          <input id="admin-password" name="password" type="password" autocomplete="current-password" required>
+          <p id="login-error" class="admin-message error-message" role="alert"></p>
+          <button class="admin-button primary-button" type="submit">Sign in</button>
+        </form>
+      </section>
+
+      <section id="dashboard-panel" hidden>
+        <div class="dashboard-heading">
+          <div>
+            <p class="admin-eyebrow">PRIVATE ADMINISTRATION</p>
+            <h1>Recipe submissions</h1>
+            <p class="admin-intro">Review each submission before it appears in the cookbook.</p>
+          </div>
+          <button id="logout-button" class="admin-button secondary-button" type="button">Sign out</button>
+        </div>
+        <div class="dashboard-toolbar">
+          <div>
+            <strong id="pending-count">0 pending recipes</strong>
+            <p class="admin-muted">Oldest submissions appear first.</p>
+          </div>
+          <button id="refresh-button" class="admin-button secondary-button" type="button">Refresh</button>
+        </div>
+        <p id="dashboard-message" class="admin-message" role="status" aria-live="polite"></p>
+        <div id="submission-list" class="submission-list"></div>
+      </section>
+    </main>
+  </div>
+
+  <dialog id="edit-dialog" class="edit-dialog">
+    <form id="edit-form" method="dialog">
+      <div class="dialog-heading">
+        <div><p class="admin-eyebrow">SUBMISSION REVIEW</p><h2>Edit recipe</h2></div>
+        <button id="close-edit-button" class="close-button" type="button" aria-label="Close editor">×</button>
+      </div>
+      <input id="edit-recipe-id" type="hidden">
+      <label for="edit-contributor">Contributor name</label>
+      <input id="edit-contributor" type="text" maxlength="60" required>
+      <label for="edit-name">Recipe name</label>
+      <input id="edit-name" type="text" maxlength="120" required>
+      <label for="edit-yield">Yield</label>
+      <input id="edit-yield" type="text" maxlength="100" required>
+      <label for="edit-ingredients">Ingredients</label>
+      <textarea id="edit-ingredients" rows="7" required></textarea>
+      <span class="field-hint">One ingredient per line.</span>
+      <label for="edit-directions">Directions</label>
+      <textarea id="edit-directions" rows="8" required></textarea>
+      <span class="field-hint">One step per line.</span>
+      <label for="edit-source">Source</label>
+      <input id="edit-source" type="text" maxlength="500" required>
+      <p id="edit-error" class="admin-message error-message" role="alert"></p>
+      <div class="dialog-actions">
+        <button id="cancel-edit-button" class="admin-button secondary-button" type="button">Cancel</button>
+        <button class="admin-button primary-button" type="submit">Save changes</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>
