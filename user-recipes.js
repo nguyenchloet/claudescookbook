@@ -8,6 +8,10 @@ const recipeForm = document.getElementById("new-recipe-form");
 const showRecipeFormButton = document.getElementById("show-recipe-form");
 const recipeFormError = document.getElementById("recipe-form-error");
 const recipeContainer = document.getElementById("recipe-container");
+const submissionModal = document.getElementById("submission-modal");
+const closeSubmissionModal = document.getElementById(
+    "close-submission-modal"
+);
 
 function createTextElement(tag, text) {
     const element = document.createElement(tag);
@@ -118,10 +122,11 @@ recipeForm.addEventListener("submit", async event => {
 
         showRecipeFormButton.textContent = "Add a Recipe";
 
-        recipeFormError.textContent =
-            "Your recipe was submitted successfully and is awaiting review.";
+        recipeFormError.textContent = "";
 
         window.turnstile.reset();
+        submissionModal.hidden = false;
+        closeSubmissionModal.focus();
 
     } catch (error) {
         recipeFormError.textContent = error.message;
@@ -215,4 +220,9 @@ document.querySelectorAll(".remove-recipe-image").forEach(button => {
         image.hidden = true;
         button.hidden = true;
     });
+});
+
+closeSubmissionModal.addEventListener("click", () => {
+    submissionModal.hidden = true;
+    showRecipeFormButton.focus();
 });
