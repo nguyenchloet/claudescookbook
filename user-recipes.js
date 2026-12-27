@@ -22,9 +22,15 @@ function createTextElement(tag, text) {
 showRecipeFormButton.addEventListener("click", () => {
     recipeForm.hidden = !recipeForm.hidden;
 
-    showRecipeFormButton.textContent = recipeForm.hidden
-        ? "Add a Recipe"
-        : "Cancel";
+    showRecipeFormButton.textContent = "+ Add a Recipe";
+});
+
+document.getElementById("cancel-recipe-form").addEventListener("click", () => {
+    recipeForm.reset();
+    recipeForm.hidden = true;
+    recipeFormError.textContent = "";
+
+    window.turnstile?.reset();
 });
 
 recipeForm.addEventListener("submit", async event => {
@@ -120,7 +126,7 @@ recipeForm.addEventListener("submit", async event => {
         recipeForm.reset();
         recipeForm.hidden = true;
 
-        showRecipeFormButton.textContent = "Add a Recipe";
+        showRecipeFormButton.textContent = "+ Add a Recipe";
 
         recipeFormError.textContent = "";
 
