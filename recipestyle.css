@@ -354,20 +354,61 @@ header {
     text-align: center;
 }
 
-#add-recipe-section {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 12px;
-    margin: 22px 0 26px;
-    color: var(--text-color);
-}
-
 #add-recipe-section h2 {
     display: none;
 }
 
-#add-recipe-section button,
+#add-recipe-section {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    margin: 8px 0 12px;
+    gap: 12px;
+}
+
+#show-recipe-form {
+    align-self: flex-end;
+    min-height: auto;
+    padding: 5px 0;
+    border: none;
+    background: transparent;
+    color: var(--muted-color);
+    font-size: 0.85rem;
+    cursor: pointer;
+}
+
+#show-recipe-form:hover {
+    background: transparent;
+    color: var(--accent-color);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+.recipe-form-actions {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 12px;
+    margin-top: 12px;
+}
+
+.recipe-form-actions button {
+    min-height: 40px;
+    padding: 8px 16px;
+}
+
+#cancel-recipe-form {
+    border: none;
+    background: transparent;
+    color: var(--muted-color);
+}
+
+#cancel-recipe-form:hover {
+    color: var(--text-color);
+    text-decoration: underline;
+    background: transparent;
+}
+
 #favorites-page button,
 .recipe-image-upload,
 .remove-recipe-image,
